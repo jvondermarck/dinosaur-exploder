@@ -122,7 +122,7 @@ mvn javafx:run
 
 # Or build with desktop profile
 mvn clean package -Pdesktop
-java -jar target/dinosaur-exploder-2.0.0.jar
+java -jar target/dinosaur-exploder-2.1.0.jar
 
 # Or using an IDE: 
 # - Open project in IntelliJ
@@ -244,7 +244,7 @@ npm run lint
 
 ## 🎮 Want to Just Play?
 
-**Requirements:** Java 21
+**Requirements:** Java 25
 
 Download the latest release:
 - [🪟 Windows](https://github.com/jvondermarck/dinosaur-exploder/releases) 

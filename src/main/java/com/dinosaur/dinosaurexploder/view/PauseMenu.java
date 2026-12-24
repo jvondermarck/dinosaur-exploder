@@ -152,7 +152,6 @@ public class PauseMenu extends FXGLMenu {
     // Open the shared display settings menu.
     btnDisplay.setControlAction(() -> FXGL.getSceneService().pushSubScene(new DisplayMenu(true)));
 
-
     btnControls.setControlAction(() -> FXGL.getSceneService().pushSubScene(new ControlsMenu()));
 
     // Adjust sound menu

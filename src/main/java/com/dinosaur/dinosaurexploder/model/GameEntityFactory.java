@@ -87,6 +87,7 @@ public class GameEntityFactory implements EntityFactory {
     EntityBuilder builder =
         entityBuilderBase(data, EntityType.PLAYER)
             .view(new ImageView(shipImage))
+            .zIndex(0) // Render above background (zIndex=-1) but below HUD (zIndex=10)
             .bbox(new HitBox(new Point2D(0, 0), BoundingShape.box(width, height))) // la nave
             .collidable()
             .with(new PlayerComponent());
@@ -221,6 +222,7 @@ public class GameEntityFactory implements EntityFactory {
         Font.font(GameConstants.GAME_FONT_NAME, GameConstants.TEXT_SIZE_GAME_DETAILS));
     return entityBuilderBase(data, EntityType.SCORE)
         .view(scoreText)
+        .zIndex(10) // Render above player/game entities (zIndex=0)
         .with(new ScoreComponent())
         .with(new OffscreenCleanComponent())
         .build();
@@ -232,6 +234,7 @@ public class GameEntityFactory implements EntityFactory {
     Text lifeText = new Text("Lives: 3");
     return entityBuilderBase(data, EntityType.LIFE)
         .view(lifeText)
+        .zIndex(10) // Render above player/game entities (zIndex=0)
         .with(new LifeComponent())
         .with(new OffscreenCleanComponent())
         .build();
@@ -244,6 +247,7 @@ public class GameEntityFactory implements EntityFactory {
             .newText("Shield: READY", Color.LIME, GameConstants.TEXT_SIZE_GAME_INFO);
     return entityBuilderBase(data, EntityType.SHIELD)
         .view(shieldText)
+        .zIndex(10) // Render above player/game entities (zIndex=0)
         .with(new ShieldUIComponent(shieldText))
         .with(new OffscreenCleanComponent())
         .build();
@@ -254,6 +258,7 @@ public class GameEntityFactory implements EntityFactory {
     Text bombText = new Text("Bombs: 3");
     return entityBuilderBase(data, EntityType.BOMB)
         .view(bombText)
+        .zIndex(10) // Render above player/game entities (zIndex=0)
         .with(new BombComponent())
         .with(new OffscreenCleanComponent())
         .build();
@@ -263,6 +268,7 @@ public class GameEntityFactory implements EntityFactory {
   @Spawns("Coins")
   public Entity newCoins(SpawnData data) {
     return entityBuilderBase(data, EntityType.COIN)
+        .zIndex(10) // Render above player/game entities (zIndex=0)
         .with(new CollectedCoinsComponent())
         .with(new OffscreenCleanComponent())
         .build();
@@ -290,7 +296,10 @@ public class GameEntityFactory implements EntityFactory {
                 Color.LIGHTBLUE,
                 GameConstants.TEXT_SIZE_GAME_INFO);
     levelText.setTranslateX(10);
-    return entityBuilderBase(data, EntityType.LEVEL).view(levelText).build();
+    return entityBuilderBase(data, EntityType.LEVEL)
+        .zIndex(10) // Render above player/game entities (zIndex=0)
+        .view(levelText)
+        .build();
   }
 
   /** Summary : Creates level progress bar */
@@ -310,6 +319,7 @@ public class GameEntityFactory implements EntityFactory {
 
     return entityBuilderBase(data, EntityType.LEVEL_PROGRESS_BAR)
         .view(progressBar)
+        .zIndex(10) // Render above player/game entities (zIndex=0)
         .with(new LevelProgressBarComponent(filled, levelManager))
         .build();
   }
@@ -329,6 +339,7 @@ public class GameEntityFactory implements EntityFactory {
 
     return entityBuilderBase(data, EntityType.WEAPON_HEAT)
         .view(heatBar)
+        .zIndex(10) // Render above player/game entities (zIndex=0)
         .with(new WeaponHeatComponent(fill, playerComponent)) // ← Add component
         .build();
   }

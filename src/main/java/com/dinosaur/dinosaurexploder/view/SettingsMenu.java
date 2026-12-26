@@ -11,7 +11,6 @@ import com.almasb.fxgl.app.scene.FXGLMenu;
 import com.almasb.fxgl.app.scene.MenuType;
 import com.almasb.fxgl.dsl.FXGL;
 import com.almasb.fxgl.ui.FontType;
-import com.dinosaur.dinosaurexploder.components.GameControlsComponent;
 import com.dinosaur.dinosaurexploder.constants.GameConstants;
 import com.dinosaur.dinosaurexploder.constants.GameMode;
 import com.dinosaur.dinosaurexploder.model.GameData;
@@ -37,6 +36,7 @@ public class SettingsMenu extends FXGLMenu {
   private Button keyButton;
   private Button languageButton;
   private Button backButton;
+  private Button displayButton;
 
   public SettingsMenu() {
     super(MenuType.MAIN_MENU);
@@ -96,7 +96,7 @@ public class SettingsMenu extends FXGLMenu {
         getUIFactoryService().newButton(languageManager.getTranslation(CONTROLS).toUpperCase());
     keyButton.setWrapText(true);
     keyButton.setMinSize(getAppWidth() * 0.8, 60);
-    keyButton.setOnAction(e -> createControlsDialog());
+    keyButton.setOnAction(e -> FXGL.getSceneService().pushSubScene(new ControlsMenu()));
     languageButton =
         getUIFactoryService().newButton(languageManager.getTranslation("language").toUpperCase());
     languageButton.setWrapText(true);
@@ -104,9 +104,14 @@ public class SettingsMenu extends FXGLMenu {
     languageButton.setAlignment(Pos.CENTER);
     languageButton.setOnAction(
         e -> FXGL.getSceneService().pushSubScene(new LanguageSelectionMenu()));
+    displayButton =
+        getUIFactoryService().newButton(languageManager.getTranslation("display").toUpperCase());
+    displayButton.setMinSize(getAppWidth() * 0.8, 60);
+    displayButton.setOnAction(e -> FXGL.getSceneService().pushSubScene(new DisplayMenu()));
     options
         .getChildren()
-        .addAll(statsButton, achievementsButton, keyButton, soundButton, languageButton);
+        .addAll(
+            statsButton, achievementsButton, keyButton, soundButton, languageButton, displayButton);
 
     return options;
   }
@@ -139,13 +144,6 @@ public class SettingsMenu extends FXGLMenu {
         languageManager.getTranslation(SCORE_LABEL).toUpperCase(), scores + totalCoins);
   }
 
-  // dialog for the controls
-  private void createControlsDialog() {
-    MenuHelper.showDialog(
-        languageManager.getTranslation(CONTROLS).toUpperCase(),
-        GameControlsComponent.generateControlsDialogText());
-  }
-
   // called when language is changed to update the texts
   private void updateTexts() {
     title.setText(languageManager.getTranslation("options").toUpperCase());
@@ -155,5 +153,6 @@ public class SettingsMenu extends FXGLMenu {
     achievementsButton.setText(languageManager.getTranslation(ACHIEVEMENTS).toUpperCase());
     keyButton.setText(languageManager.getTranslation(CONTROLS).toUpperCase());
     backButton.setText(languageManager.getTranslation("back").toUpperCase());
+    displayButton.setText(languageManager.getTranslation("display").toUpperCase());
   }
 }

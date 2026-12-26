@@ -3,6 +3,7 @@
   "quit": "Sair",
   "score": "Pontuação",
   "language_label": "Selecione o idioma:",
+  "click_anywhere_to_start": "Clique em qualquer lugar para iniciar",
   "select_ship": "Selecione sua nave",
   "select_weapon": "Selecione sua arma",
   "game_over": "Fim de jogo.",
@@ -12,6 +13,14 @@
   "back": "Voltar",
   "quit_game": "Sair do jogo",
   "controls": "Controles",
+  "controls_press_key": "Pressione uma tecla (Esc para cancelar).",
+  "controls_hint": "Clique numa tecla para alterá-la. O movimento, a pausa e o disparo com o mouse no modo Especialista não mudam.",
+  "controls_reserved_key": "Use uma letra, um número ou um sinal sem modificadores. WASD e as teclas de menu e navegação estão reservadas.",
+  "controls_duplicate_key": "Essa tecla já está atribuída a outra ação.",
+  "controls_reset": "Restaurar padrões",
+  "controls_apply": "Aplicar",
+  "controls_cancel": "Cancelar",
+  "controls_save_error": "Não foi possível salvar os controles. Tente novamente.",
   "move_up": "Mover para cima",
   "move_down": "Mover para baixo",
   "move_right": "Mover para a direita",
@@ -81,5 +90,9 @@
   "debug_high_score_prompt": "Digite o recorde",
   "debug_saved":"ALTERAÇÃO BEM-SUCEDIDA",
   "debug_score_prompt": "Digite a pontuação",
-  "debug_back": "Voltar"
+  "debug_back": "Voltar",
+  "display": "Exibição",
+  "fullscreen": "Tela cheia",
+  "resolution": "Resolução",
+  "auto_screen_fit": "Auto (tela)"
 }

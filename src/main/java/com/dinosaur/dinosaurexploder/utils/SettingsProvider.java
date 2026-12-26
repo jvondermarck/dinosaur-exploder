@@ -5,13 +5,20 @@
 
 package com.dinosaur.dinosaurexploder.utils;
 
+import com.dinosaur.dinosaurexploder.model.ControlAction;
+import com.dinosaur.dinosaurexploder.model.KeyBindings;
 import com.dinosaur.dinosaurexploder.model.Settings;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileWriter;
+import com.dinosaur.dinosaurexploder.persistence.FileSettingsFileProvider;
+import com.dinosaur.dinosaurexploder.persistence.SettingsFileProvider;
+import java.io.IOException;
+import java.nio.file.Path;
+import java.util.EnumMap;
+import java.util.Map;
+import java.util.Objects;
 import java.util.Properties;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import javafx.scene.input.KeyCode;
 
 public class SettingsProvider {
 
@@ -23,63 +30,101 @@ public class SettingsProvider {
   public static final String SETTINGS_LANGUAGE = "selectedLanguage";
   private static final Logger logger = Logger.getLogger(SettingsProvider.class.getName());
 
-  private SettingsProvider() {}
+  private static final SettingsProvider DEFAULT =
+      new SettingsProvider(new FileSettingsFileProvider(Path.of(SETTINGS_FILE)));
+
+  private final SettingsFileProvider fileProvider;
+
+  SettingsProvider(SettingsFileProvider fileProvider) {
+    this.fileProvider = Objects.requireNonNull(fileProvider);
+  }
 
   public static Settings loadSettings() {
-    Properties properties = readSettingsFile();
+    return DEFAULT.load();
+  }
+
+  Settings load() {
+    Properties properties = fileProvider.load();
+
     if (!properties.isEmpty()) {
       try {
         return createSettingsFromProperties(properties);
       } catch (Exception e) {
         logger.log(Level.INFO, "Malformed settings, restoring defaults: {0}", e.getMessage());
-        deleteSettingsFile();
+        fileProvider.delete();
       }
     }
+
     return saveDefaultSettings();
   }
 
   public static void saveSettings(Settings settings) {
-    Properties properties = createPropertiesFromSettings(settings);
+    DEFAULT.save(settings);
+  }
 
-    try (FileWriter writer = new FileWriter(SETTINGS_FILE)) {
-      properties.store(writer, "store properties");
-    } catch (Exception ex) {
+  void save(Settings settings) {
+    Properties properties = fileProvider.load();
+    properties.putAll(createPropertiesFromSettings(settings));
+    try {
+      fileProvider.save(properties);
+    } catch (IOException ex) {
       logger.log(Level.INFO, "Error saving settings {0}", ex.getMessage());
     }
   }
 
-  public static void updateMuteState(boolean muted) {
-    Settings settings = loadSettings();
+  void updateMute(boolean muted) {
+    Settings settings = load();
     settings.setMuted(muted);
-    saveSettings(settings);
+    save(settings);
   }
 
-  private static Properties readSettingsFile() {
-    File file = new File(SETTINGS_FILE);
-    if (!file.isFile()) {
-      return new Properties();
-    }
-
-    Properties properties = new Properties();
-    try (FileInputStream in = new FileInputStream(file)) {
-      properties.load(in);
-      return properties;
-    } catch (Exception ex) {
-      logger.log(Level.INFO, "Error reading settings {0}", ex.getMessage());
-      return new Properties();
-    }
+  public static KeyBindings loadKeyBindings() {
+    return DEFAULT.loadBindings();
   }
 
-  private static void deleteSettingsFile() {
-    File file = new File(SETTINGS_FILE);
-    if (file.exists() && !file.delete()) {
-      logger.log(Level.INFO, "Could not delete invalid settings file");
+  KeyBindings loadBindings() {
+    Properties properties = fileProvider.load();
+    Map<ControlAction, KeyCode> keys = new EnumMap<>(ControlAction.class);
+    try {
+      for (ControlAction action : ControlAction.values()) {
+        keys.put(
+            action,
+            KeyCode.valueOf(
+                properties.getProperty(keyProperty(action), action.defaultKey().name())));
+      }
+      return new KeyBindings(keys);
+    } catch (IllegalArgumentException ex) {
+      logger.log(Level.WARNING, "Invalid key bindings, using defaults", ex);
+      return KeyBindings.defaults();
     }
   }
 
-  private static Settings saveDefaultSettings() {
+  public static void saveKeyBindings(KeyBindings bindings) throws IOException {
+    DEFAULT.saveBindings(bindings);
+  }
+
+  void saveBindings(KeyBindings bindings) throws IOException {
+    Properties properties = fileProvider.load();
+    if (properties.isEmpty()) {
+      properties.putAll(createPropertiesFromSettings(generateDefaultSettings()));
+    }
+    for (ControlAction action : ControlAction.values()) {
+      properties.setProperty(keyProperty(action), bindings.keyFor(action).name());
+    }
+    fileProvider.save(properties);
+  }
+
+  private static String keyProperty(ControlAction action) {
+    return "controls." + action.translationKey();
+  }
+
+  public static void updateMuteState(boolean muted) {
+    DEFAULT.updateMute(muted);
+  }
+
+  private Settings saveDefaultSettings() {
     Settings defaults = generateDefaultSettings();
-    saveSettings(defaults);
+    save(defaults);
     return defaults;
   }
 

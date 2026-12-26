@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM maven:3.9-eclipse-temurin-21@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320 AS build
+FROM maven:3.9-eclipse-temurin-25@sha256:93b8a14ea2f412782e4e842651273b4d903e35cc496284f178fbbe2d67d00976 AS build
 WORKDIR /build
 COPY pom.xml .
 COPY src ./src
@@ -26,7 +26,7 @@ RUN cd /release/dinosaur-exploder-jpro/bin \
     && cd /release \
     && zip -qr /pool-release/game.zip dinosaur-exploder-jpro
 
-FROM eclipse-temurin:21-jre-jammy@sha256:1eac8b8fee11ca7d6725a48bc5d41992ed1561504ebae25490d2d062847e8269 AS runtime-base
+FROM eclipse-temurin:25-jre-jammy@sha256:61902da0fe68cdaaf5f17c467b2caefad3fe5c82c8de7bc5a994b6d3cb32c9d0 AS runtime-base
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
        libgtk-3-0 libxtst6 libxi6 libxrender1 libasound2 libgl1 fonts-dejavu-core \

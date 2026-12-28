@@ -5,6 +5,8 @@
 
 package com.dinosaur.dinosaurexploder.view;
 
+import static com.almasb.fxgl.dsl.FXGLForKtKt.getUIFactoryService;
+
 import com.almasb.fxgl.app.scene.FXGLMenu;
 import com.almasb.fxgl.app.scene.MenuType;
 import com.almasb.fxgl.dsl.FXGL;
@@ -37,8 +39,6 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Text;
 import javafx.scene.text.TextFlow;
-
-import static com.almasb.fxgl.dsl.FXGLForKtKt.getUIFactoryService;
 
 /** The same editor is used above both the home settings and the pause menu. */
 public class ControlsMenu extends FXGLMenu {
@@ -81,8 +81,12 @@ public class ControlsMenu extends FXGLMenu {
           ControlType.PAUSE_GAME
         }) {
       String[] splitKey = GameControlsComponent.getControlText(type).split(":");
-      Text fixedKey = getUIFactoryService().newText(splitKey[0], Color.LIME,  FontType.MONO, GameConstants.TEXT_SIZE_GAME_INFO);
-      Text fixedKeyDescr = getUIFactoryService().newText(splitKey[1], Color.LIME,  FontType.MONO, GameConstants.TEXT_SIZE_GAME_INFO);
+      Text fixedKey =
+          getUIFactoryService()
+              .newText(splitKey[0], Color.LIME, FontType.MONO, GameConstants.TEXT_SIZE_GAME_INFO);
+      Text fixedKeyDescr =
+          getUIFactoryService()
+              .newText(splitKey[1], Color.LIME, FontType.MONO, GameConstants.TEXT_SIZE_GAME_INFO);
       fixedKey.setFill(Color.LIME);
       fixedKeyDescr.setFill(Color.LIME);
       gridPane.add(fixedKey, 0, rowCount);
@@ -95,7 +99,13 @@ public class ControlsMenu extends FXGLMenu {
     keyBindings.setAlignment(Pos.CENTER);
     rowCount = 0;
     for (ControlAction action : ControlAction.values()) {
-      Text label =  getUIFactoryService().newText(GameControlsComponent.getActionLabel(action), Color.LIME,  FontType.MONO, GameConstants.TEXT_SIZE_GAME_INFO);
+      Text label =
+          getUIFactoryService()
+              .newText(
+                  GameControlsComponent.getActionLabel(action),
+                  Color.LIME,
+                  FontType.MONO,
+                  GameConstants.TEXT_SIZE_GAME_INFO);
       label.setFill(Color.LIME);
       Button key = MenuHelper.createStyledButton(draft.keyFor(action).getName());
       key.setMinSize(130, 44);

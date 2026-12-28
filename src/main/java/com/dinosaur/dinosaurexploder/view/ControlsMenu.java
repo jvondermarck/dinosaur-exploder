@@ -8,8 +8,10 @@ package com.dinosaur.dinosaurexploder.view;
 import com.almasb.fxgl.app.scene.FXGLMenu;
 import com.almasb.fxgl.app.scene.MenuType;
 import com.almasb.fxgl.dsl.FXGL;
+import com.almasb.fxgl.ui.FontType;
 import com.dinosaur.dinosaurexploder.components.GameControlsComponent;
 import com.dinosaur.dinosaurexploder.components.GameControlsComponent.ControlType;
+import com.dinosaur.dinosaurexploder.constants.GameConstants;
 import com.dinosaur.dinosaurexploder.model.ControlAction;
 import com.dinosaur.dinosaurexploder.model.KeyBindings;
 import com.dinosaur.dinosaurexploder.utils.ControlBindings;
@@ -36,6 +38,8 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.Text;
 import javafx.scene.text.TextFlow;
 
+import static com.almasb.fxgl.dsl.FXGLForKtKt.getUIFactoryService;
+
 /** The same editor is used above both the home settings and the pause menu. */
 public class ControlsMenu extends FXGLMenu {
   private static final Logger LOGGER = Logger.getLogger(ControlsMenu.class.getName());
@@ -61,7 +65,7 @@ public class ControlsMenu extends FXGLMenu {
   private Node createOptionsZone() {
     VBox content = new VBox(12);
     content.setAlignment(Pos.CENTER);
-    content.setPadding(new Insets(20));
+    content.setPadding(new Insets(0, 20, 20, 20));
 
     GridPane gridPane = new GridPane(25, 2);
     gridPane.setAlignment(Pos.CENTER);
@@ -77,8 +81,8 @@ public class ControlsMenu extends FXGLMenu {
           ControlType.PAUSE_GAME
         }) {
       String[] splitKey = GameControlsComponent.getControlText(type).split(":");
-      Text fixedKey = new Text(splitKey[0]);
-      Text fixedKeyDescr = new Text(splitKey[1]);
+      Text fixedKey = getUIFactoryService().newText(splitKey[0], Color.LIME,  FontType.MONO, GameConstants.TEXT_SIZE_GAME_INFO);
+      Text fixedKeyDescr = getUIFactoryService().newText(splitKey[1], Color.LIME,  FontType.MONO, GameConstants.TEXT_SIZE_GAME_INFO);
       fixedKey.setFill(Color.LIME);
       fixedKeyDescr.setFill(Color.LIME);
       gridPane.add(fixedKey, 0, rowCount);
@@ -91,7 +95,7 @@ public class ControlsMenu extends FXGLMenu {
     keyBindings.setAlignment(Pos.CENTER);
     rowCount = 0;
     for (ControlAction action : ControlAction.values()) {
-      Text label = new Text(GameControlsComponent.getActionLabel(action));
+      Text label =  getUIFactoryService().newText(GameControlsComponent.getActionLabel(action), Color.LIME,  FontType.MONO, GameConstants.TEXT_SIZE_GAME_INFO);
       label.setFill(Color.LIME);
       Button key = MenuHelper.createStyledButton(draft.keyFor(action).getName());
       key.setMinSize(130, 44);
@@ -113,6 +117,7 @@ public class ControlsMenu extends FXGLMenu {
       rowCount++;
       row.setAlignment(Pos.CENTER);
     }
+    VBox.setMargin(keyBindings, new Insets(25, 0, 0, 0));
     content.getChildren().add(keyBindings);
 
     Text hint = new Text(t("controls_hint"));

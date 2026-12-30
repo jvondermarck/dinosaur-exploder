@@ -20,8 +20,8 @@ public class FileHighScoreRepository implements HighScoreRepository {
 
   @Override
   public void save(HighScore highScore) {
-   SaveData data = saveRepo.load();
-   data.setHighScores(highScore.getAllScores());
-   saveRepo.save(data);
+    SaveData data = saveRepo.load();
+    data.setHighScores(highScore.getAllScores());
+    saveRepo.save(data);
   }
 }

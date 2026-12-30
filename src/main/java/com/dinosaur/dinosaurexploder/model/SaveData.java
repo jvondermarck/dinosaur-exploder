@@ -10,23 +10,22 @@ import java.util.Map;
 
 public class SaveData {
 
-    private Map<String, Integer> highScores = new HashMap<>();
-    private int totalCoins=0;
+  private Map<String, Integer> highScores = new HashMap<>();
+  private int totalCoins = 0;
 
-    public Map<String, Integer> getHighScores(){
-        return highScores;
-    }
+  public Map<String, Integer> getHighScores() {
+    return highScores;
+  }
 
-    public void setHighScores(Map<String, Integer> highScores){
-        this.highScores=highScores;
-    }
+  public void setHighScores(Map<String, Integer> highScores) {
+    this.highScores = highScores;
+  }
 
-    public void setTotalCoins(int totalCoins){
-        this.totalCoins = totalCoins;
-    }
+  public void setTotalCoins(int totalCoins) {
+    this.totalCoins = totalCoins;
+  }
 
-    public int getTotalCoins(){
-        return totalCoins;
-    }
-
+  public int getTotalCoins() {
+    return totalCoins;
+  }
 }

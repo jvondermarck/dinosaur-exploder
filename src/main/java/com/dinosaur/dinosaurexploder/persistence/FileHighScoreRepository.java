@@ -5,33 +5,23 @@
 
 package com.dinosaur.dinosaurexploder.persistence;
 
-import com.dinosaur.dinosaurexploder.constants.GameConstants;
 import com.dinosaur.dinosaurexploder.model.HighScore;
-import java.io.*;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import com.dinosaur.dinosaurexploder.model.SaveData;
 
 /** Real, file-backed implementation used in production. */
 public class FileHighScoreRepository implements HighScoreRepository {
-  private static final Logger LOGGER = Logger.getLogger(FileHighScoreRepository.class.getName());
+  private final SaveDataRepository saveRepo = new SaveDataRepository();
 
   @Override
   public HighScore load() {
-    try (ObjectInputStream in =
-        new ObjectInputStream(new FileInputStream(GameConstants.HIGH_SCORE_FILE))) {
-      return (HighScore) in.readObject();
-    } catch (IOException | ClassNotFoundException e) {
-      return new HighScore();
-    }
+    SaveData data = saveRepo.load();
+    return new HighScore(data.getHighScores());
   }
 
   @Override
   public void save(HighScore highScore) {
-    try (ObjectOutputStream out =
-        new ObjectOutputStream(new FileOutputStream(GameConstants.HIGH_SCORE_FILE))) {
-      out.writeObject(highScore);
-    } catch (IOException e) {
-      LOGGER.log(Level.INFO, "Error saving high score: {0}", e.getMessage());
-    }
+    SaveData data = saveRepo.load();
+    data.setHighScores(highScore.getAllScores());
+    saveRepo.save(data);
   }
 }

@@ -18,7 +18,8 @@ module com.dinosaur.dinosaurexploder {
   opens assets.sounds;
   opens assets.ui.fonts;
   opens com.dinosaur.dinosaurexploder.model to
-      com.almasb.fxgl.core;
+      com.almasb.fxgl.core,
+      com.fasterxml.jackson.databind;
   opens com.dinosaur.dinosaurexploder.components to
       com.almasb.fxgl.core;
   opens com.dinosaur.dinosaurexploder.utils to

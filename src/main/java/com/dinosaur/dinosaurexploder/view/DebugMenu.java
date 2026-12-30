@@ -16,6 +16,8 @@ import com.dinosaur.dinosaurexploder.model.HighScore;
 import com.dinosaur.dinosaurexploder.model.TotalCoins;
 import com.dinosaur.dinosaurexploder.utils.LanguageManager;
 import com.dinosaur.dinosaurexploder.utils.MenuHelper;
+import com.dinosaur.dinosaurexploder.persistence.FileTotalCoinsRepository;
+import com.dinosaur.dinosaurexploder.persistence.FileHighScoreRepository;
 import java.io.*;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -161,40 +163,24 @@ public class DebugMenu extends FXGLMenu {
 
   /** Loads the high score from the save file. */
   private HighScore loadHighScore() {
-    try (ObjectInputStream in =
-        new ObjectInputStream(new FileInputStream(GameConstants.HIGH_SCORE_FILE))) {
-      return (HighScore) in.readObject();
-    } catch (IOException | ClassNotFoundException e) {
-      return new HighScore();
-    }
+    FileHighScoreRepository repository = new FileHighScoreRepository();
+    return repository.load();
   }
 
   /** Persists the given HighScore object to disk. */
   private void saveHighScore(HighScore hs) {
-    try (ObjectOutputStream out =
-        new ObjectOutputStream(new FileOutputStream(GameConstants.HIGH_SCORE_FILE))) {
-      out.writeObject(hs);
-    } catch (IOException e) {
-      logger.log(Level.SEVERE, "Error saving high score: {0}", e.getMessage());
-    }
+    FileHighScoreRepository repository = new FileHighScoreRepository();
+    repository.save(hs);
   }
 
   private TotalCoins loadTotalCoins() {
-    try (ObjectInputStream in =
-        new ObjectInputStream(new FileInputStream(GameConstants.TOTAL_COINS_FILE))) {
-      return (TotalCoins) in.readObject();
-    } catch (IOException | ClassNotFoundException e) {
-      return new TotalCoins();
-    }
+    FileTotalCoinsRepository repository = new FileTotalCoinsRepository();
+    return repository.load();
   }
 
   private void saveTotalCoins(TotalCoins tc) {
-    try (ObjectOutputStream out =
-        new ObjectOutputStream(new FileOutputStream(GameConstants.TOTAL_COINS_FILE))) {
-      out.writeObject(tc);
-    } catch (IOException e) {
-      logger.log(Level.SEVERE, "Error saving coins: {0}", e.getMessage());
-    }
+    FileTotalCoinsRepository repository = new FileTotalCoinsRepository();
+    repository.save(tc);
   }
 
   // Helper funtion for translating into other languages

@@ -10,11 +10,6 @@ import com.dinosaur.dinosaurexploder.model.TotalCoins;
 import com.dinosaur.dinosaurexploder.persistence.FileHighScoreRepository;
 import com.dinosaur.dinosaurexploder.persistence.FileTotalCoinsRepository;
 
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.io.ObjectInputStream;
-
 public class FileDataProvider implements DataProvider {
   @Override
   public HighScore getHighScore() {

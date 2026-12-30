@@ -5,15 +5,8 @@
 
 package com.dinosaur.dinosaurexploder.persistence;
 
-import com.dinosaur.dinosaurexploder.constants.GameConstants;
 import com.dinosaur.dinosaurexploder.model.SaveData;
 import com.dinosaur.dinosaurexploder.model.TotalCoins;
-import com.fasterxml.jackson.databind.ObjectMapper;
-
-import java.io.*;
-import java.util.Map;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 
 /** Real, file-backed implementation used in production. */
 public class FileTotalCoinsRepository implements TotalCoinsRepository {
